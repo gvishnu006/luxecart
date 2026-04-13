@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LuxeCart — Premium Shopping Experience</title>
+  <meta name="description" content="Discover curated luxury fashion, accessories and lifestyle products at LuxeCart. Premium quality, timeless design." />
+  <meta name="keywords" content="luxury shopping, premium fashion, designer accessories, online boutique" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <!-- Cursor Glow Effect -->
+  <div id="cursor-glow" class="cursor-glow"></div>
+
+  <!-- Preloader -->
+  <div id="preloader" class="preloader">
+    <div class="preloader-inner">
+      <div class="preloader-logo">LUXECART</div>
+      <div class="preloader-bar"><div class="preloader-bar-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav id="main-nav" class="nav">
+    <div class="nav-container">
+      <a href="#" class="nav-logo" id="nav-logo">
+        <span class="logo-icon">◆</span>
+        <span class="logo-text">LUXECART</span>
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#home" class="nav-link active" data-section="home">Home</a></li>
+        <li><a href="#collections" class="nav-link" data-section="collections">Collections</a></li>
+        <li><a href="#trending" class="nav-link" data-section="trending">Trending</a></li>
+        <li><a href="#new-arrivals" class="nav-link" data-section="new-arrivals">New Arrivals</a></li>
+        <li><a href="#about" class="nav-link" data-section="about">About</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="nav-action-btn" id="search-btn" aria-label="Search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+        <button class="nav-action-btn" id="wishlist-btn" aria-label="Wishlist">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+          <span class="badge" id="wishlist-count">0</span>
+        </button>
+        <button class="nav-action-btn" id="cart-btn" aria-label="Shopping Cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+          <span class="badge" id="cart-count">0</span>
+        </button>
+        <button class="nav-hamburger" id="hamburger-btn" aria-label="Toggle Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobile-menu">
+    <ul class="mobile-nav-links">
+      <li><a href="#home" class="mobile-nav-link" data-section="home">Home</a></li>
+      <li><a href="#collections" class="mobile-nav-link" data-section="collections">Collections</a></li>
+      <li><a href="#trending" class="mobile-nav-link" data-section="trending">Trending</a></li>
+      <li><a href="#new-arrivals" class="mobile-nav-link" data-section="new-arrivals">New Arrivals</a></li>
+      <li><a href="#about" class="mobile-nav-link" data-section="about">About</a></li>
+    </ul>
+  </div>
+
+  <!-- Search Overlay -->
+  <div class="search-overlay" id="search-overlay">
+    <div class="search-overlay-inner">
+      <button class="search-close" id="search-close" aria-label="Close Search">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+      <div class="search-content">
+        <h2 class="search-title">What are you looking for?</h2>
+        <div class="search-input-wrap">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="text" id="search-input" class="search-input" placeholder="Search products..." autocomplete="off" />
+        </div>
+        <div class="search-results" id="search-results"></div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <div class="hero-bg">
+        <div class="hero-gradient"></div>
+        <div class="hero-particles" id="hero-particles"></div>
+        <div class="hero-grid-overlay"></div>
+      </div>
+      <div class="hero-content">
+        <div class="hero-badge reveal-up">
+          <span class="badge-dot"></span>
+          New Season 2026
+        </div>
+        <h1 class="hero-title">
+          <span class="hero-line reveal-up" style="--delay: 0.1s">Redefine Your</span>
+          <span class="hero-line hero-line-accent reveal-up" style="--delay: 0.2s">Style</span>
+          <span class="hero-line reveal-up" style="--delay: 0.3s">Statement</span>
+        </h1>
+        <p class="hero-subtitle reveal-up" style="--delay: 0.4s">
+          Curated luxury pieces that transcend trends. Discover a world where <br /> craftsmanship meets contemporary elegance.
+        </p>
+        <div class="hero-cta reveal-up" style="--delay: 0.5s">
+          <a href="#trending" class="btn btn-primary" id="hero-shop-btn">
+            <span>Explore Collection</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+          <a href="#about" class="btn btn-outline" id="hero-about-btn">Our Story</a>
+        </div>
+        <div class="hero-stats reveal-up" style="--delay: 0.6s">
+          <div class="stat">
+            <span class="stat-number" data-target="2500">0</span><span class="stat-suffix">+</span>
+            <span class="stat-label">Products</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <span class="stat-number" data-target="150">0</span><span class="stat-suffix">+</span>
+            <span class="stat-label">Brands</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <span class="stat-number" data-target="50">0</span><span class="stat-suffix">K+</span>
+            <span class="stat-label">Happy Clients</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual reveal-scale" style="--delay: 0.3s">
+        <div class="hero-card hero-card-1">
+          <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=400&h=500&fit=crop&q=80" alt="Luxury Fashion" loading="eager" />
+        </div>
+        <div class="hero-card hero-card-2">
+          <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=300&h=400&fit=crop&q=80" alt="Designer Wear" loading="eager" />
+        </div>
+        <div class="hero-card hero-card-3">
+          <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=300&h=350&fit=crop&q=80" alt="Premium Collection" loading="eager" />
+        </div>
+        <div class="hero-floating-tag tag-1">✨ Premium Quality</div>
+        <div class="hero-floating-tag tag-2">🌍 Free Shipping</div>
+      </div>
+      <div class="hero-scroll-indicator">
+        <div class="scroll-line"></div>
+        <span>Scroll to explore</span>
+      </div>
+    </section>
+
+    <!-- Marquee Banner -->
+    <div class="marquee-section">
+      <div class="marquee-track">
+        <div class="marquee-content">
+          <span>★ FREE SHIPPING WORLDWIDE</span>
+          <span>★ NEW ARRIVALS DAILY</span>
+          <span>★ PREMIUM QUALITY</span>
+          <span>★ 30-DAY RETURNS</span>
+          <span>★ SUSTAINABLE FASHION</span>
+          <span>★ EXCLUSIVE COLLECTIONS</span>
+          <span>★ FREE SHIPPING WORLDWIDE</span>
+          <span>★ NEW ARRIVALS DAILY</span>
+          <span>★ PREMIUM QUALITY</span>
+          <span>★ 30-DAY RETURNS</span>
+          <span>★ SUSTAINABLE FASHION</span>
+          <span>★ EXCLUSIVE COLLECTIONS</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Collections / Categories -->
+    <section id="collections" class="section collections">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag reveal-up">◆ Curated For You</span>
+          <h2 class="section-title reveal-up" style="--delay: 0.1s">Shop by <span class="accent">Collection</span></h2>
+          <p class="section-desc reveal-up" style="--delay: 0.2s">Explore our handpicked categories designed to match every facet of your lifestyle</p>
+        </div>
+        <div class="collections-grid" id="collections-grid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Trending Products -->
+    <section id="trending" class="section products-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag reveal-up">◆ Most Popular</span>
+          <h2 class="section-title reveal-up" style="--delay: 0.1s">Trending <span class="accent">Now</span></h2>
+          <p class="section-desc reveal-up" style="--delay: 0.2s">Discover what everyone is loving this season</p>
+        </div>
+        <div class="filter-bar reveal-up" style="--delay: 0.3s">
+          <button class="filter-btn active" data-filter="all" id="filter-all">All</button>
+          <button class="filter-btn" data-filter="clothing" id="filter-clothing">Clothing</button>
+          <button class="filter-btn" data-filter="accessories" id="filter-accessories">Accessories</button>
+          <button class="filter-btn" data-filter="footwear" id="filter-footwear">Footwear</button>
+          <button class="filter-btn" data-filter="bags" id="filter-bags">Bags</button>
+        </div>
+        <div class="products-grid" id="products-grid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Promotional Banner -->
+    <section class="promo-banner">
+      <div class="promo-bg">
+        <div class="promo-gradient"></div>
+      </div>
+      <div class="container promo-content">
+        <div class="promo-text">
+          <span class="promo-tag reveal-up">Limited Time Offer</span>
+          <h2 class="promo-title reveal-up" style="--delay: 0.1s">Up to <span class="accent">60% Off</span></h2>
+          <p class="promo-subtitle reveal-up" style="--delay: 0.2s">Spring Collection Sale — Don't miss out on our biggest sale of the season</p>
+          <a href="#trending" class="btn btn-primary reveal-up" style="--delay: 0.3s" id="promo-shop-btn">
+            <span>Shop the Sale</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </div>
+        <div class="promo-timer reveal-up" style="--delay: 0.4s">
+          <div class="timer-block">
+            <span class="timer-number" id="timer-days">12</span>
+            <span class="timer-label">Days</span>
+          </div>
+          <span class="timer-sep">:</span>
+          <div class="timer-block">
+            <span class="timer-number" id="timer-hours">08</span>
+            <span class="timer-label">Hours</span>
+          </div>
+          <span class="timer-sep">:</span>
+          <div class="timer-block">
+            <span class="timer-number" id="timer-mins">45</span>
+            <span class="timer-label">Mins</span>
+          </div>
+          <span class="timer-sep">:</span>
+          <div class="timer-block">
+            <span class="timer-number" id="timer-secs">30</span>
+            <span class="timer-label">Secs</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- New Arrivals -->
+    <section id="new-arrivals" class="section new-arrivals-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag reveal-up">◆ Just Landed</span>
+          <h2 class="section-title reveal-up" style="--delay: 0.1s">New <span class="accent">Arrivals</span></h2>
+          <p class="section-desc reveal-up" style="--delay: 0.2s">Fresh drops to elevate your wardrobe</p>
+        </div>
+        <div class="arrivals-carousel" id="arrivals-carousel">
+          <div class="carousel-track" id="carousel-track">
+            <!-- Populated by JS -->
+          </div>
+          <div class="carousel-controls">
+            <button class="carousel-btn carousel-prev" id="carousel-prev" aria-label="Previous">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <div class="carousel-dots" id="carousel-dots"></div>
+            <button class="carousel-btn carousel-next" id="carousel-next" aria-label="Next">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section features-section">
+      <div class="container">
+        <div class="features-grid">
+          <div class="feature-card reveal-up" style="--delay: 0s">
+            <div class="feature-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </div>
+            <h3 class="feature-title">Express Delivery</h3>
+            <p class="feature-desc">Lightning-fast shipping to your doorstep within 24-48 hours worldwide</p>
+          </div>
+          <div class="feature-card reveal-up" style="--delay: 0.1s">
+            <div class="feature-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>
+            </div>
+            <h3 class="feature-title">Secure Payment</h3>
+            <p class="feature-desc">256-bit encryption protects every transaction. Shop with complete confidence</p>
+          </div>
+          <div class="feature-card reveal-up" style="--delay: 0.2s">
+            <div class="feature-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+            </div>
+            <h3 class="feature-title">Easy Returns</h3>
+            <p class="feature-desc">30-day hassle-free returns. No questions asked, full refund guaranteed</p>
+          </div>
+          <div class="feature-card reveal-up" style="--delay: 0.3s">
+            <div class="feature-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+            </div>
+            <h3 class="feature-title">VIP Support</h3>
+            <p class="feature-desc">Dedicated personal stylists and 24/7 concierge service for all members</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter / About -->
+    <section id="about" class="section newsletter-section">
+      <div class="container">
+        <div class="newsletter-card">
+          <div class="newsletter-glow"></div>
+          <div class="newsletter-content">
+            <span class="section-tag reveal-up">◆ Stay Connected</span>
+            <h2 class="newsletter-title reveal-up" style="--delay: 0.1s">Join the <span class="accent">LuxeCart</span> Club</h2>
+            <p class="newsletter-desc reveal-up" style="--delay: 0.2s">Get exclusive access to new drops, limited editions, and members-only discounts. Be the first to know.</p>
+            <form class="newsletter-form reveal-up" style="--delay: 0.3s" id="newsletter-form">
+              <div class="newsletter-input-wrap">
+                <input type="email" placeholder="Enter your email address" class="newsletter-input" id="newsletter-email" required />
+                <button type="submit" class="btn btn-primary newsletter-submit" id="newsletter-submit">
+                  <span>Subscribe</span>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </button>
+              </div>
+              <p class="newsletter-disclaimer">No spam ever. Unsubscribe anytime.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="nav-logo">
+            <span class="logo-icon">◆</span>
+            <span class="logo-text">LUXECART</span>
+          </a>
+          <p class="footer-tagline">Curated luxury pieces that transcend trends. Craftsmanship meets contemporary elegance.</p>
+          <div class="footer-socials">
+            <a href="#" class="social-link" aria-label="Instagram" id="social-instagram">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+            </a>
+            <a href="#" class="social-link" aria-label="Twitter" id="social-twitter">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg>
+            </a>
+            <a href="#" class="social-link" aria-label="Facebook" id="social-facebook">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <a href="#" class="social-link" aria-label="Pinterest" id="social-pinterest">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" x2="12" y1="17" y2="22"/><path d="M5 17h14v-1.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V6h1a2 2 0 0 0 0-4H8a2 2 0 0 0 0 4h1v4.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24Z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-heading">Shop</h4>
+          <ul class="footer-links">
+            <li><a href="#collections">All Collections</a></li>
+            <li><a href="#trending">Trending</a></li>
+            <li><a href="#new-arrivals">New Arrivals</a></li>
+            <li><a href="#">Sale</a></li>
+            <li><a href="#">Gift Cards</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-heading">Company</h4>
+          <ul class="footer-links">
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Press</a></li>
+            <li><a href="#">Sustainability</a></li>
+            <li><a href="#">Affiliates</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-heading">Support</h4>
+          <ul class="footer-links">
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Shipping Info</a></li>
+            <li><a href="#">Returns</a></li>
+            <li><a href="#">Size Guide</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 LuxeCart. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Sidebar -->
+  <div class="cart-overlay" id="cart-overlay"></div>
+  <aside class="cart-sidebar" id="cart-sidebar">
+    <div class="cart-header">
+      <h3 class="cart-title">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+        Your Cart
+        <span class="cart-item-count" id="cart-item-count">(0)</span>
+      </h3>
+      <button class="cart-close" id="cart-close" aria-label="Close Cart">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+    <div class="cart-body" id="cart-body">
+      <div class="cart-empty" id="cart-empty">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+        <p>Your cart is empty</p>
+        <span>Add items to get started</span>
+      </div>
+      <div class="cart-items" id="cart-items"></div>
+    </div>
+    <div class="cart-footer" id="cart-footer" style="display:none;">
+      <div class="cart-summary">
+        <div class="cart-summary-row">
+          <span>Subtotal</span>
+          <span id="cart-subtotal">$0.00</span>
+        </div>
+        <div class="cart-summary-row">
+          <span>Shipping</span>
+          <span class="shipping-free">FREE</span>
+        </div>
+        <div class="cart-summary-row cart-total">
+          <span>Total</span>
+          <span id="cart-total">$0.00</span>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-checkout" id="checkout-btn">
+        <span>Checkout</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Product Quick View Modal -->
+  <div class="modal-overlay" id="modal-overlay"></div>
+  <div class="product-modal" id="product-modal">
+    <button class="modal-close" id="modal-close" aria-label="Close Modal">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+    <div class="modal-body">
+      <div class="modal-image">
+        <img id="modal-product-image" src="" alt="" />
+      </div>
+      <div class="modal-info">
+        <span class="modal-category" id="modal-product-category"></span>
+        <h2 class="modal-product-name" id="modal-product-name"></h2>
+        <div class="modal-rating" id="modal-product-rating"></div>
+        <p class="modal-description" id="modal-product-description"></p>
+        <div class="modal-price">
+          <span class="modal-current-price" id="modal-product-price"></span>
+          <span class="modal-original-price" id="modal-product-original-price"></span>
+        </div>
+        <div class="modal-sizes" id="modal-sizes">
+          <span class="modal-label">Size:</span>
+          <div class="size-options" id="size-options"></div>
+        </div>
+        <div class="modal-colors" id="modal-colors">
+          <span class="modal-label">Color:</span>
+          <div class="color-options" id="color-options"></div>
+        </div>
+        <div class="modal-quantity">
+          <span class="modal-label">Quantity:</span>
+          <div class="quantity-selector">
+            <button class="qty-btn" id="qty-minus">−</button>
+            <span class="qty-value" id="qty-value">1</span>
+            <button class="qty-btn" id="qty-plus">+</button>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-primary btn-add-to-cart" id="modal-add-to-cart">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+            <span>Add to Cart</span>
+          </button>
+          <button class="btn btn-outline btn-wishlist-modal" id="modal-wishlist">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
